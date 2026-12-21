@@ -1,0 +1,5 @@
+{
+  "name": "Teltonika Security (Secolink)",
+  "homeassistant": "2024.12.0",
+  "render_readme": true
+}

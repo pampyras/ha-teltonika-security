@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Teltonika Security (Secolink)",
+        "description": "Prisijungimas prie apsaugos sistemos per alarmserver.net.",
+        "data": {
+          "bi": "Objekto ID (BI)",
+          "pin": "Vartotojo PIN",
+          "email": "AlarmServer el. paštas",
+          "password": "AlarmServer slaptažodis"
+        },
+        "data_description": {
+          "bi": "Secolink Pro programėlėje rodomas kaip \"BI: ...\".",
+          "pin": "Kodas, kurį naudojate klaviatūroje / programėlėje."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pakartotinis prisijungimas",
+        "data": {
+          "pin": "Vartotojo PIN",
+          "email": "AlarmServer el. paštas",
+          "password": "AlarmServer slaptažodis"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nepavyko prisijungti prie alarmserver.net.",
+      "invalid_auth": "Neteisingas el. paštas arba slaptažodis.",
+      "invalid_pin": "Neteisingas PIN.",
+      "invalid_bi": "Objekto ID turi būti skaičius.",
+      "unknown": "Netikėta klaida."
+    },
+    "abort": {
+      "already_configured": "Šis objektas jau pridėtas.",
+      "reauth_successful": "Prisijungta iš naujo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Atnaujinimo intervalas (sekundėmis)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Prisijungęs" },
+      "trouble": { "name": "Gedimas" },
+      "alarm": { "name": "Aliarmas" }
+    },
+    "sensor": {
+      "last_connected": { "name": "Paskutinis ryšys" },
+      "status_updated": { "name": "Būsena atnaujinta" }
+    }
+  }
+}

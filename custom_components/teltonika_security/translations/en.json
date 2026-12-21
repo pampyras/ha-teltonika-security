@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Teltonika Security (Secolink)",
+        "description": "Connect to your alarm system through alarmserver.net.",
+        "data": {
+          "bi": "Object ID (BI)",
+          "pin": "User PIN",
+          "email": "AlarmServer e-mail",
+          "password": "AlarmServer password"
+        },
+        "data_description": {
+          "bi": "Shown in the Secolink Pro app as \"BI: ...\".",
+          "pin": "The code you use on the keypad / in the app."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "data": {
+          "pin": "User PIN",
+          "email": "AlarmServer e-mail",
+          "password": "AlarmServer password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to alarmserver.net.",
+      "invalid_auth": "Wrong e-mail or password.",
+      "invalid_pin": "Wrong PIN.",
+      "invalid_bi": "Object ID must be a number.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This object is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "trouble": { "name": "Trouble" },
+      "alarm": { "name": "Alarm" }
+    },
+    "sensor": {
+      "last_connected": { "name": "Last connected" },
+      "status_updated": { "name": "Status updated" }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "teltonika_security",
+  "name": "Teltonika Security (Secolink)",
+  "codeowners": ["@pampyras"],
+  "config_flow": true,
+  "documentation": "https://github.com/pampyras/ha-teltonika-security",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/pampyras/ha-teltonika-security/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
