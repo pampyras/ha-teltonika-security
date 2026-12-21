@@ -40,20 +40,34 @@
     "step": {
       "init": {
         "data": {
-          "scan_interval": "Polling interval (seconds)"
+          "scan_interval": "Polling interval (seconds)",
+          "live_status": "Live status from the panel (tunnel)"
+        },
+        "data_description": {
+          "live_status": "Registers once on the panel as user \"HomeAssistant\". Off = cached AlarmServer status only (zones may be outdated)."
         }
       }
     }
   },
   "entity": {
     "binary_sensor": {
-      "online": { "name": "Online" },
-      "trouble": { "name": "Trouble" },
-      "alarm": { "name": "Alarm" }
+      "online": {
+        "name": "Online"
+      },
+      "trouble": {
+        "name": "Trouble"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
     },
     "sensor": {
-      "last_connected": { "name": "Last connected" },
-      "status_updated": { "name": "Status updated" }
+      "last_connected": {
+        "name": "Last connected"
+      },
+      "status_updated": {
+        "name": "Status updated"
+      }
     }
   }
 }

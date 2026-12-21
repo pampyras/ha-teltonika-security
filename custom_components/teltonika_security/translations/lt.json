@@ -40,20 +40,34 @@
     "step": {
       "init": {
         "data": {
-          "scan_interval": "Atnaujinimo intervalas (sekundėmis)"
+          "scan_interval": "Atnaujinimo intervalas (sekundėmis)",
+          "live_status": "Gyva būsena iš panelės (tunelis)"
+        },
+        "data_description": {
+          "live_status": "Vieną kartą užsiregistruoja panelėje vardu \"HomeAssistant\". Išjungus – tik AlarmServer talpyklos būsena (zonos gali būti pasenusios)."
         }
       }
     }
   },
   "entity": {
     "binary_sensor": {
-      "online": { "name": "Prisijungęs" },
-      "trouble": { "name": "Gedimas" },
-      "alarm": { "name": "Aliarmas" }
+      "online": {
+        "name": "Prisijungęs"
+      },
+      "trouble": {
+        "name": "Gedimas"
+      },
+      "alarm": {
+        "name": "Aliarmas"
+      }
     },
     "sensor": {
-      "last_connected": { "name": "Paskutinis ryšys" },
-      "status_updated": { "name": "Būsena atnaujinta" }
+      "last_connected": {
+        "name": "Paskutinis ryšys"
+      },
+      "status_updated": {
+        "name": "Būsena atnaujinta"
+      }
     }
   }
 }

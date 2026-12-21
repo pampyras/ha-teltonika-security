@@ -70,4 +70,5 @@ class SecolinkAlarmPanel(SecolinkEntity, AlarmControlPanelEntity):
             "last_change_type": d.change_type,
             "last_change_user": d.change_arg,
             "status_updated": d.updated,
+            "live_status": d.live,
         }

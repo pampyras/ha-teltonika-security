@@ -17,11 +17,13 @@ from .const import (
     CONF_AS_KEY,
     CONF_BI,
     CONF_DEVICE_TOKEN,
+    CONF_LIVE_STATUS,
     CONF_PIN,
     CONF_SCAN_INTERVAL,
     CONF_VALID_UNTIL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    KEY_FIELDS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -53,7 +55,14 @@ class SecolinkCoordinator(DataUpdateCoordinator[SecolinkStatus]):
             app_id=data.get(CONF_APP_ID, 0),
             as_key=data.get(CONF_AS_KEY, ""),
             valid_until=data.get(CONF_VALID_UNTIL, ""),
+            live_status=entry.options.get(CONF_LIVE_STATUS, True),
+            tunnel_sn=data.get("tunnel_sn", ""),
+            tcp_uuid=data.get("tcp_uuid", ""),
+            tcp_user_id=data.get("tcp_user_id", 0),
+            tcp_algo=data.get("tcp_algo", 2),
+            tcp_key=data.get("tcp_key", ""),
         )
+        self.live_option = entry.options.get(CONF_LIVE_STATUS, True)
 
     async def _async_update_data(self) -> SecolinkStatus:
         try:
@@ -67,14 +76,8 @@ class SecolinkCoordinator(DataUpdateCoordinator[SecolinkStatus]):
 
     def _persist_keys(self) -> None:
         """Store a renewed AlarmServer key so restarts do not need a new exchange."""
-        keys = self.client.key_data
         data = self.config_entry.data
-        new = {
-            CONF_DEVICE_TOKEN: keys["device_token"],
-            CONF_APP_ID: keys["app_id"],
-            CONF_AS_KEY: keys["as_key"],
-            CONF_VALID_UNTIL: keys["valid_until"],
-        }
+        new = {k: v for k, v in self.client.key_data.items() if k in KEY_FIELDS}
         if any(data.get(k) != v for k, v in new.items()):
             self.hass.config_entries.async_update_entry(
                 self.config_entry, data={**data, **new}

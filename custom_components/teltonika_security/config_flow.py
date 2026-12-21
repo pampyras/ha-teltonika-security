@@ -23,6 +23,7 @@ from .const import (
     CONF_AS_KEY,
     CONF_BI,
     CONF_DEVICE_TOKEN,
+    CONF_LIVE_STATUS,
     CONF_PIN,
     CONF_SCAN_INTERVAL,
     CONF_VALID_UNTIL,
@@ -138,14 +139,16 @@ class SecolinkOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data=user_input)
-        current = self.config_entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+        opts = self.config_entry.options
+        current = opts.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_SCAN_INTERVAL, default=current): vol.All(
                         vol.Coerce(int), vol.Range(min=MIN_SCAN_INTERVAL, max=3600)
-                    )
+                    ),
+                    vol.Required(CONF_LIVE_STATUS, default=opts.get(CONF_LIVE_STATUS, True)): bool,
                 }
             ),
         )

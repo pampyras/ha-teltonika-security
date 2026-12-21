@@ -6,7 +6,7 @@ connected to the **alarmserver.net** cloud (the service used by the *Secolink Pr
 > ⚠️ Not affiliated with or endorsed by Teltonika / Secolink. The protocol was reverse
 > engineered from the mobile app. Use at your own risk.
 
-## Features (v0.1 – read-only)
+## Features (v0.2 – read-only)
 
 | Entity | Description |
 |---|---|
@@ -41,13 +41,21 @@ Copy `custom_components/teltonika_security` into your `config/custom_components/
 | User PIN | your keypad / app code |
 | AlarmServer e-mail / password | your alarmserver.net (Secolink Pro) account |
 
-Options: polling interval (default 30 s, minimum 10 s).
+Options:
+* polling interval (default 30 s, minimum 10 s);
+* **live status from the panel** (default on). On first use the integration registers on the panel
+  as a remote (TCP) user named `HomeAssistant` – the same way the Secolink Pro app does – and then
+  reads the status directly from the panel through the AlarmServer tunnel. Turn it off to use only
+  the status cached by AlarmServer (zone states may be outdated while disarmed).
 
 ## How it works
 
 * TCP connection to `alarmserver.net:10768`.
 * One-time key exchange (ECDH P-192) gives an AES-128 key, which is stored in the config entry.
-* Each poll: login → status (`4A00`) → last update info (`5E00`); names (`2800`) are re-read when they change.
+* Each poll: login → last update info (`5E00`) → status; names (`2800`) are re-read when they change.
+* Status with *live status* on: tunnel to the panel (`5400`/`5100`, panel command `0301`).
+  If the tunnel fails, the cached AlarmServer status (`4A00`) is used and a warning is logged.
+  Entities have a `live_status` attribute showing which source was used.
 
 The cloud service must be active for your object (the app shows *"Cloud services required"* otherwise).
 
@@ -58,6 +66,16 @@ logger:
   logs:
     custom_components.teltonika_security: debug
 ```
+
+## Changelog
+
+### 0.2.0
+* Live panel status through the AlarmServer tunnel (zones now update while disarmed).
+* Registers the panel TCP user `HomeAssistant` automatically; keys are kept in the config entry.
+* New option *Live status from the panel*; falls back to the cached status on errors.
+
+### 0.1.0
+* First release: partitions, zones, online / trouble / alarm sensors from the AlarmServer cached status.
 
 ## License
 

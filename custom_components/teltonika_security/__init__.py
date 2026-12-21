@@ -27,5 +27,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: SecolinkConfigEntry) ->
 async def _async_options_updated(hass: HomeAssistant, entry: SecolinkConfigEntry) -> None:
     """Reload when options change. Key renewals only touch entry.data -> ignore those."""
     coordinator: SecolinkCoordinator = entry.runtime_data
-    if coordinator.scan_interval != entry.options.get("scan_interval", coordinator.scan_interval):
+    if coordinator.scan_interval != entry.options.get(
+        "scan_interval", coordinator.scan_interval
+    ) or coordinator.live_option != entry.options.get("live_status", True):
         await hass.config_entries.async_reload(entry.entry_id)

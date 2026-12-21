@@ -91,7 +91,10 @@ class SecolinkOnline(SecolinkEntity, BinarySensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"last_connected": self.coordinator.data.last_connected}
+        return {
+            "last_connected": self.coordinator.data.last_connected,
+            "live_status": self.coordinator.data.live,
+        }
 
 
 class SecolinkTrouble(SecolinkEntity, BinarySensorEntity):
